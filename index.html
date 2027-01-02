@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2A1216">
 <meta property="og:title" content="Mis XV Años - Denis">
 <meta property="og:description" content="Sábado 27 de febrero de 2027. Toca para abrir tu invitación.">
-<meta property="og:image" content="assets/1.jpg">
+<meta property="og:image" content="assets/21.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Marcellus&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -329,9 +329,9 @@ footer{position:relative;padding:44px 84px 48px;text-align:center;background:var
 
 <main id="contenido" inert>
 
-<!-- ================= PORTADA (1.jpg de fondo) ================= -->
+<!-- ================= PORTADA (21.jpg de fondo) ================= -->
 <section class="hero">
-  <div class="hero-foto"><img src="assets/1.jpg" alt="Denis"></div>
+  <div class="hero-foto"><img src="assets/21.jpg" alt="Denis"></div>
   <div class="c">
     <p class="sub" data-letras>Mis XV Años</p>
     <span class="hero-luz" data-chispas><h1 class="foil escribe">Denis</h1></span>
@@ -346,7 +346,7 @@ footer{position:relative;padding:44px 84px 48px;text-align:center;background:var
   <svg class="rosa trazo" style="bottom:10px;right:-46px;rotate:-18deg" aria-hidden="true" viewBox="0 0 200 260"><use href="#rosa"/></svg>
   <div class="c">
     <p class="txt" style="font-size:clamp(26px,7.2vw,36px);font-style:italic;line-height:1.4;--paso:60ms" data-palabras>“Hoy comienza uno de los capítulos más bonitos de mi vida, y me encantaría que formaras parte de esta noche tan especial. Gracias por acompañarme a celebrar mis XV años y llenar este día de alegría y amor.”</p>
-    <figure class="foto arco"><div><img src="assets/2.jpg" alt="Denis"></div></figure>
+    <figure class="foto arco"><div><img src="assets/1.jpg" alt="Denis"></div></figure>
   </div>
 </section>
 
@@ -584,7 +584,7 @@ footer{position:relative;padding:44px 84px 48px;text-align:center;background:var
 const FESTEJADA = 'Denis';
 const WHATSAPP  = '523330643608';
 const FECHA     = new Date('2027-02-27T19:00:00-06:00');   // 7:00 p.m., ceremonia
-const FOTOS     = 9;                                        // assets/1.jpg ... assets/9.jpg
+const FOTOS     = [21, 1, 3, 4, 5, 6, 7, 8, 9];             // fotos de la galería, en orden: assets/21.jpg, assets/1.jpg...
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -649,7 +649,7 @@ const reloj = setInterval(cuenta, 1000); cuenta();
 /* ---------- Fotos apiladas ---------- */
 (() => {
   const p = $('#pila'); let k = 0, libre = true;
-  for (let i = 1; i <= FOTOS; i++) p.insertAdjacentHTML('beforeend', `<span><img src="assets/${i}.jpg" alt="Foto ${i} de Denis" loading="lazy"></span>`);
+  FOTOS.forEach((f, i) => p.insertAdjacentHTML('beforeend', `<span><img src="assets/${f}.jpg" alt="Foto ${i + 1} de Denis" loading="lazy"></span>`));
   const c = $$('span', p);
   const pinta = () => {
     c.forEach((e, i) => {
